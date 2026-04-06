@@ -1,0 +1,51 @@
+services:
+  api:
+    build: ./back-end
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      REDIS_HOST: cache
+      REDIS_PORT: 6379
+    depends_on:
+      - db
+      - cache
+
+  front-web:
+    build: ./front-end-web
+    ports:
+      - "${FRONT_WEB_PORT}:4173"
+    depends_on:
+      - api
+
+  front-mobile:
+    build: ./front_end_mobile
+    ports:
+      - "${FRONT_MOBILE_PORT}:80"
+    depends_on:
+      - api
+
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  cache:
+    image: redis:7-alpine
+    restart: always
+    ports:
+      - "${REDIS_PORT}:6379"
+
+volumes:
+  pgdata:

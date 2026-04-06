@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
+
+* {
+  font-family: 'Ubuntu', sans-serif;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body{
+  background-image: linear-gradient(243deg, rgba(0, 157, 175, 0.70) 0.76%, rgba(126, 78, 147, 0.70) 91.62%);
+}
+
+.container{
+  padding: 30px 10px;
+  max-width: 500px;
+  width: 85%;
+  min-height: 500px;
+  height: auto;
+  background-color: white;
+  border-radius: 40px;
+  box-shadow: 5px 5px 10px 0 rgba(0, 0, 0, 0.25);
+  margin: auto;
+  margin-top: 80px;
+  margin-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+img{
+  height: 100px;
+  margin-bottom: 10px;
+}
+
+button{
+  height: 60px;
+  width: 300px;
+  border-radius: 50px;
+  color: white;
+  border: none;
+  font-size: 20px;
+  font-weight: 500;
+  margin-top: 30px;
+}
+
+button:hover{
+  cursor: pointer;
+}
+
+input{
+  height: 80px;
+  width: 300px;
+  border-radius: 20px;
+  background: #D9D9D9;
+  border: none;
+  margin-top: 5px;
+  padding-right: 30px;
+  padding-left: 30px;
+  
+}
+
+input:focus {
+    border: 2px solid #BCBCBC; 
+    outline: none;
+}
+
+label{
+  font-size: 20px;
+  font-weight: 500;
+}
+
+h1{
+  color: #3E2E61;
+  font-size: 32px;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.campo{
+  display: flex;
+  flex-direction: column;
+  margin-top: 15px;
+}
+
+.error{
+  color: #B40404;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.success{
+  color: #147002;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.textlogin{
+  color: #3E2E61;
+}
+
+.textsignup{
+  color: #1E636B;
+}
+
+.login{
+  background-color: #7E4E93;
+}
+
+.login:hover{
+  background-color: #9a6bae;
+}
+
+.signup{
+  background-color: #009DAF;
+}
+
+.signup:hover{
+  background-color: #23bdce;
+}
+
+.logout{
+  background-color: #A0A0A0;
+  width: 120px;
+}
+
+.logout:hover{
+  background-color: #c4c4c4;
+}
+
+.back{
+  color: #717171;
+  background-color: white;
+  font-size: 20px;
+  display: flex;
+  margin: 20px 0 20px 50px;
+  
+  height: auto;
+  width: auto;
+}
+
+a{
+  text-decoration: none;
+}
+
+.back p{
+  margin-left: 5px;
+}
+
+@keyframes apontar {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.back:hover svg {
+  animation: apontar 0.6s ease;
+}
+
+@media only screen and (max-width: 426px){
+  img{
+    height: 45px;
+  }
+
+  button{
+    width: 200px;
+    height: 40px;
+    font-size: 16px;
+    margin-top: 20px;
+    border-radius: 30px;
+  }
+
+  input{
+    width: 180px;
+    height: 40px;
+    padding: 10px;
+  }
+
+  label{
+    font-size: 16px;
+  }
+
+  h1{
+    font-size: 20px;
+  }
+
+  .back{
+    font-size: 14px;
+  }
+
+}
